@@ -2,7 +2,7 @@
 
 Nama: Firman Luthfiansyah  
 NIM: 124140044
-
+Kelas : RA
 ## Isi program
 
 - `tugas1_bmi.py`: menghitung BMI dan kategori berat badan.
