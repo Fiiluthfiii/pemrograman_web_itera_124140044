@@ -1,0 +1,5 @@
+pyramid
+waitress
+SQLAlchemy>=2.0,<2.1
+alembic
+pg8000

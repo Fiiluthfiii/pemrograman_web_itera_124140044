@@ -1,0 +1,60 @@
+# Kumpulan request untuk ekstensi VS Code "REST Client".
+# Klik "Send Request" di atas setiap blok. Server: python run.py
+
+@host = http://localhost:6543
+
+### 1. GET semua mata kuliah (200)
+GET {{host}}/api/matakuliah
+
+### 2. GET detail (200)
+GET {{host}}/api/matakuliah/1
+
+### 3. GET ID tidak ada (404)
+GET {{host}}/api/matakuliah/999
+
+### 4. POST data baru (200)
+POST {{host}}/api/matakuliah
+Content-Type: application/json
+
+{
+  "kode_mk": "IF4010",
+  "nama_mk": "Kecerdasan Buatan",
+  "sks": 3,
+  "semester": 6
+}
+
+### 5. POST tanpa kode_mk (400)
+POST {{host}}/api/matakuliah
+Content-Type: application/json
+
+{
+  "nama_mk": "Tanpa Kode",
+  "sks": 3,
+  "semester": 2
+}
+
+### 6. POST sks tidak valid (400)
+POST {{host}}/api/matakuliah
+Content-Type: application/json
+
+{
+  "kode_mk": "IF9999",
+  "nama_mk": "Uji SKS",
+  "sks": 0,
+  "semester": 2
+}
+
+### 7. PUT memperbarui (200)
+PUT {{host}}/api/matakuliah/1
+Content-Type: application/json
+
+{
+  "nama_mk": "Pemrograman Web Lanjut",
+  "sks": 4
+}
+
+### 8. DELETE (200)
+DELETE {{host}}/api/matakuliah/5
+
+### 9. GET setelah dihapus (404)
+GET {{host}}/api/matakuliah/5

@@ -1,0 +1,10 @@
+venv/
+library_api/.env
+library_api/testing.sqlite
+library_api/library_api.sqlite
+library_api/library_api.egg-info/
+__pycache__/
+*.pyc
+.pytest_cache/
+.vscode/
+.env
